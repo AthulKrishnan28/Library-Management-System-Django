@@ -1,0 +1,98 @@
+
+
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Library Dashboard</title>
+    <link rel="stylesheet" href="{% static 'books/style.css' %}">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <h1>Library Management System</h1>
+
+        <div>
+            <a href="/">Dashboard</a>
+            <a href="/books/">Books</a>
+            <a href="/members/">Members</a>
+            <a href="/loans/issue/">Issue Book</a>
+            <a href="/loans/">Issued Books</a>
+            <a href="/loans/overdue/">Overdue Books</a>
+            <a href="/admin/">Admin</a>
+            <form method="POST" action="{% url 'logout' %}">
+    {% csrf_token %}
+    <button type="submit">Logout</button>
+</form>
+        </div>
+    </nav>
+
+    <div class="container">
+
+        <div class="dashboard-heading">
+            <h2>Library Dashboard</h2>
+            <p>Overview of your library activities and records.</p>
+        </div>
+
+        <div class="dashboard-grid">
+
+            <div class="stat-card">
+                <h3>Total Books</h3>
+                <h2>{{ total_books }}</h2>
+                <p>Books in the library</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Total Members</h3>
+                <h2>{{ total_members }}</h2>
+                <p>Registered members</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Currently Issued</h3>
+                <h2>{{ active_loans }}</h2>
+                <p>Active book loans</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Returned Books</h3>
+                <h2>{{ returned_books }}</h2>
+                <p>Completed returns</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Overdue Books</h3>
+                <h2>{{ overdue_count }}</h2>
+                <p>Books past due date</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Available Copies</h3>
+                <h2>{{ available_copies }}</h2>
+                <p>Copies available to borrow</p>
+            </div>
+
+        </div>
+
+        <div class="dashboard-actions">
+            <h3>Quick Actions</h3>
+
+            <div class="action-links">
+                <a href="/books/">Manage Books</a>
+                <a href="/members/">Manage Members</a>
+                <a href="/loans/issue/">Issue a Book</a>
+                <a href="/loans/">View Issued Books</a>
+                <a href="/loans/overdue/">View Overdue Books</a>
+            </div>
+        </div>
+
+    </div>
+
+    <footer class="footer">
+        <p>Library Management System © 2026</p>
+    </footer>
+
+</body>
+</html>

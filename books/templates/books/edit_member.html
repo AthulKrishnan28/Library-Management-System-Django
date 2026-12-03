@@ -1,0 +1,56 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Member</title>
+    <link rel="stylesheet" href="{% static 'books/style.css' %}">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <h1>Library Management System</h1>
+        <div>
+            <a href="/">Dashboard</a>
+            <a href="/books/">Books</a>
+            <a href="/members/">Members</a>
+            <a href="/loans/issue/">Issue Book</a>
+            <a href="/loans/">Issued Books</a>
+            <a href="/loans/overdue/">Overdue Books</a>
+            <a href="/admin/">Admin</a>
+        </div>
+    </nav>
+
+    <div class="container">
+
+        <div class="page-heading">
+            <h2>Edit Member</h2>
+            <p>Update the information for {{ member.member_name }}.</p>
+        </div>
+
+        <div class="form-card">
+            <form method="POST">
+                {% csrf_token %}
+
+                {{ form.as_p }}
+
+                <button type="submit" class="submit-btn">
+                    Update Member
+                </button>
+
+                <a href="/members/" class="back-link">
+                    Back to Members
+                </a>
+            </form>
+        </div>
+
+    </div>
+
+    <footer class="footer">
+        <p>Library Management System © 2026</p>
+    </footer>
+
+</body>
+</html>

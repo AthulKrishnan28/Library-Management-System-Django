@@ -1,0 +1,73 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Overdue Books</title>
+    <link rel="stylesheet" href="{% static 'books/style.css' %}">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <h1>Library Management System</h1>
+
+        <div>
+            <a href="/">Dashboard</a>
+            <a href="/books/">Books</a>
+            <a href="/members/">Members</a>
+            <a href="/loans/issue/">Issue Book</a>
+            <a href="/loans/">Issued Books</a>
+            <a href="/loans/overdue/">Overdue Books</a>
+            <a href="/admin/">Admin</a>
+        </div>
+    </nav>
+
+    <div class="container">
+
+        <div class="page-heading">
+            <h2>Overdue Books</h2>
+            <p>Monitor books that have passed their due dates and are yet to be returned.</p>
+        </div>
+
+        <div class="book-container">
+
+            {% for loan in loans %}
+
+                <div class="book-card overdue-card">
+
+                    <h3>{{ loan.book.book_name }}</h3>
+
+                    <p><strong>Member:</strong> {{ loan.member.member_name }}</p>
+                    <p><strong>Loan ID:</strong> {{ loan.loan_id }}</p>
+                    <p><strong>Issue Date:</strong> {{ loan.issue_date }}</p>
+                    <p><strong>Due Date:</strong> {{ loan.due_date }}</p>
+
+                    <span class="status-badge overdue-badge">
+                        Overdue
+                    </span>
+
+                </div>
+
+            {% empty %}
+
+                <div class="empty-message">
+                    <h3>No Overdue Books</h3>
+                    <p>Great! There are currently no overdue books.</p>
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+        <a href="/books/" class="back-link">← Back to Books</a>
+
+    </div>
+
+    <footer class="footer">
+        <p>Library Management System © 2026</p>
+    </footer>
+
+</body>
+</html>

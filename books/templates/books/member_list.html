@@ -1,0 +1,83 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Library Members</title>
+    <link rel="stylesheet" href="{% static 'books/style.css' %}">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <h1>Library Management System</h1>
+
+        <div>
+            <a href="/">Dashboard</a>
+            <a href="/books/">Books</a>
+            <a href="/members/">Members</a>
+            <a href="/loans/issue/">Issue Book</a>
+            <a href="/loans/">Issued Books</a>
+            <a href="/loans/overdue/">Overdue Books</a>
+            <a href="/admin/">Admin</a>
+        </div>
+    </nav>
+
+    <div class="container">
+
+        <div class="page-heading">
+            <h2>Library Members</h2>
+            <p>View and manage registered library members.</p>
+        </div>
+
+        <div class="book-actions">
+            <a href="{% url 'add_member' %}" class="primary-btn">
+                + Add New Member
+            </a>
+        </div>
+
+        <div class="book-container">
+
+            {% for member in members %}
+
+                <div class="book-card member-card">
+
+                    <h3>{{ member.member_name }}</h3>
+
+                    <p><strong>Member ID:</strong> {{ member.member_id }}</p>
+                    <p><strong>Phone:</strong> {{ member.phone }}</p>
+                    <p><strong>Email:</strong> {{ member.email }}</p>
+                    <p><strong>Join Date:</strong> {{ member.join_date }}</p>
+
+                    <div class="member-actions">
+                        <a href="{% url 'edit_member' member.member_id %}" class="edit-btn">
+                            Edit Member
+                        </a>
+
+                        <a href="{% url 'delete_member' member.member_id %}" class="delete-btn">
+                            Delete Member
+                        </a>
+                    </div>
+
+                </div>
+
+            {% empty %}
+
+                <div class="empty-message">
+                    <h3>No Members Found</h3>
+                    <p>There are currently no registered members.</p>
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+    <footer class="footer">
+        <p>Library Management System © 2026</p>
+    </footer>
+
+</body>
+</html>

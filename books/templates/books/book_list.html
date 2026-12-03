@@ -1,0 +1,104 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Library Books</title>
+    <link rel="stylesheet" href="{% static 'books/style.css' %}">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <h1>Library Management System</h1>
+
+        <div>
+            <a href="/">Dashboard</a>
+            <a href="/books/">Books</a>
+            <a href="/members/">Members</a>
+            <a href="/loans/issue/">Issue Book</a>
+            <a href="/loans/">Issued Books</a>
+            <a href="/loans/overdue/">Overdue Books</a>
+            <a href="/admin/">Admin</a>
+        </div>
+    </nav>
+
+    <div class="container">
+
+        <div class="page-heading">
+            <h2>Available Books</h2>
+            <p>Browse and manage your library collection.</p>
+        </div>
+
+        <div class="book-actions">
+            <a href="{% url 'add_book' %}" class="primary-btn">
+                + Add New Book
+            </a>
+
+            <a href="{% url 'issue_book' %}" class="secondary-btn">
+                Issue a Book
+            </a>
+
+            <a href="{% url 'issued_books' %}" class="secondary-btn">
+                View Issued Books
+            </a>
+
+            <a href="{% url 'overdue_books' %}" class="secondary-btn">
+                View Overdue Books
+            </a>
+        </div>
+
+        <form method="GET" action="/books/" class="search-form">
+            <input
+                type="text"
+                name="q"
+                placeholder="Search by book name or author..."
+                value="{{ search_query }}"
+            >
+
+            <button type="submit">Search</button>
+        </form>
+
+        <div class="book-container">
+
+            {% for book in books %}
+
+                <div class="book-card">
+
+                    <h3>
+                        <a href="{% url 'book_detail' book.book_id %}">
+                            {{ book.book_name }}
+                        </a>
+                    </h3>
+
+                    <p><strong>Author:</strong> {{ book.author }}</p>
+                    <p><strong>Price:</strong> ₹{{ book.price }}</p>
+                    <p><strong>Published Year:</strong> {{ book.published_year }}</p>
+                    <p><strong>Total Copies:</strong> {{ book.total_copies }}</p>
+
+                    <a href="{% url 'book_detail' book.book_id %}" class="view-details">
+                        View Details →
+                    </a>
+
+                </div>
+
+            {% empty %}
+
+                <div class="empty-message">
+                    <h3>No Books Found</h3>
+                    <p>Try searching with another book name or author.</p>
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+    <footer class="footer">
+        <p>Library Management System © 2026</p>
+    </footer>
+
+</body>
+</html>

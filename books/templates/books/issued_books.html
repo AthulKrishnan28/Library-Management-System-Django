@@ -1,0 +1,98 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Issued Books</title>
+    <link rel="stylesheet" href="{% static 'books/style.css' %}">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <h1>Library Management System</h1>
+
+        <div>
+            <a href="/">Dashboard</a>
+            <a href="/books/">Books</a>
+            <a href="/members/">Members</a>
+            <a href="/loans/issue/">Issue Book</a>
+            <a href="/loans/">Issued Books</a>
+            <a href="/loans/overdue/">Overdue Books</a>
+            <a href="/admin/">Admin</a>
+        </div>
+    </nav>
+
+    <div class="container">
+
+        <div class="page-heading">
+            <h2>Issued Books</h2>
+            <p>Track borrowed books, due dates and return status.</p>
+        </div>
+
+        <div class="book-actions">
+            <a href="{% url 'issue_book' %}" class="primary-btn">
+                + Issue a Book
+            </a>
+        </div>
+
+        <div class="book-container">
+
+            {% for loan in loans %}
+
+                <div class="book-card loan-card">
+
+                    <h3>{{ loan.book.book_name }}</h3>
+
+                    <p><strong>Loan ID:</strong> {{ loan.loan_id }}</p>
+                    <p><strong>Member:</strong> {{ loan.member.member_name }}</p>
+                    <p><strong>Issue Date:</strong> {{ loan.issue_date }}</p>
+                    <p><strong>Due Date:</strong> {{ loan.due_date }}</p>
+
+                    {% if loan.return_date %}
+
+                        <p><strong>Return Date:</strong> {{ loan.return_date }}</p>
+
+                        <span class="status-badge returned">
+                            Returned
+                        </span>
+
+                    {% else %}
+
+                        <span class="status-badge active">
+                            Not Returned
+                        </span>
+
+                        <form method="POST" action="{% url 'return_book' loan.loan_id %}">
+                            {% csrf_token %}
+                            <button type="submit" class="return-btn">
+                                Return Book
+                            </button>
+                        </form>
+
+                    {% endif %}
+
+                </div>
+
+            {% empty %}
+
+                <div class="empty-message">
+                    <h3>No Borrowing Records Found</h3>
+                    <p>There are currently no issued books.</p>
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+        <a href="/books/" class="back-link">← Back to Books</a>
+
+    </div>
+
+    <footer class="footer">
+        <p>Library Management System © 2026</p>
+    </footer>
+
+</body>
+</html>

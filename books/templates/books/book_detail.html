@@ -1,0 +1,67 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Book Details</title>
+    <link rel="stylesheet" href="{% static 'books/style.css' %}">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <h1>Library Management System</h1>
+        <div>
+            <a href="/">Dashboard</a>
+            <a href="/books/">Books</a>
+            <a href="/members/">Members</a>
+            <a href="/loans/issue/">Issue Book</a>
+            <a href="/loans/">Issued Books</a>
+            <a href="/loans/overdue/">Overdue Books</a>
+            <a href="/admin/">Admin</a>
+        </div>
+    </nav>
+
+    <div class="container">
+
+        <div class="page-heading">
+            <h2>Book Details</h2>
+            <p>View complete information about this book.</p>
+        </div>
+
+        <div class="book-card detail-card">
+
+            <h3>{{ book.book_name }}</h3>
+
+            <p><strong>Book ID:</strong> {{ book.book_id }}</p>
+            <p><strong>Author:</strong> {{ book.author }}</p>
+            <p><strong>Category:</strong> {{ book.category.category_name }}</p>
+            <p><strong>Price:</strong> ₹{{ book.price }}</p>
+            <p><strong>Published Year:</strong> {{ book.published_year }}</p>
+            <p><strong>Total Copies:</strong> {{ book.total_copies }}</p>
+
+            <div class="detail-actions">
+                <a href="{% url 'edit_book' book.book_id %}" class="edit-btn">
+                    Edit Book
+                </a>
+
+                <a href="{% url 'delete_book' book.book_id %}" class="delete-btn">
+                    Delete Book
+                </a>
+
+                <a href="/books/" class="secondary-btn">
+                    Back to Books
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+
+    <footer class="footer">
+        <p>Library Management System © 2026</p>
+    </footer>
+
+</body>
+</html>
